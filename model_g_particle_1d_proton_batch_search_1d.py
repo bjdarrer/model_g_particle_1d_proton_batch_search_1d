@@ -1005,7 +1005,7 @@ def make_summary_plot(path: str, x: np.ndarray, target_rho: np.ndarray, best_pY:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Batch-search for a proton-like 1D Model G profile")
-    parser.add_argument("--outdir", default="./model_g_proton_batch_search_out_1b", help="Output folder")
+    parser.add_argument("--outdir", default="./model_g_proton_batch_search_out_1d", help="Output folder")
     #parser.add_argument("--outdir", default="/mnt/data/model_g_proton_batch_search_out", help="Output folder")
     parser.add_argument("--L", type=float, default=20.0)
     parser.add_argument("--nx", type=int, default=51)
