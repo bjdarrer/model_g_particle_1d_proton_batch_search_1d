@@ -1,4 +1,4 @@
-See the introduction it gives more details
+See the introduction in the code it gives more details.
 
 Built from the same 1D Model G equations used in Brendan's GUI explorer,
 
