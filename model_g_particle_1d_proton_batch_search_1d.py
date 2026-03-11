@@ -91,8 +91,8 @@ pY_core = 0.288756...
 Qproxy_int_pYdx = 0.164173...
 polarity = positive-polarity (proton-like)
 
-One caveat: that run was intentionally coarse (nx=41, Tfinal=6) just to get a fast first pass, so this is a provisional 
-best candidate, not yet a high-resolution final fit.
+One caveat: that run was intentionally coarse (nx=41, Tfinal=6) just to get a fast first pass, so this is 
+a provisional best candidate, not yet a high-resolution final fit.
 
 You can run the script like this:
 
@@ -143,7 +143,9 @@ Once you’ve had a look, send me your impressions and I’ll help you do the ne
 ......UPDATED PART 10th March 2026 23:59-----------
 
 ---------
-Brendan: Yes, thank you, do this: "I can now turn this into a concrete Python scoring module that plugs into your model_g_particle_1d_proton_batch_search_1b.py workflow."
+Brendan: Yes, thank you, do this: "I can now turn this into a concrete Python scoring module that plugs into 
+your model_g_particle_1d_proton_batch_search_1b.py workflow."
+
 Thought for 10m 3s
 
 ChatGPT 5.4:
@@ -153,10 +155,10 @@ Done — I made a plug-in scoring module for that workflow:
 model_g_sqk_scoring_module_1a.py
 
 It is built around the logic we discussed: use the neutral/neutron-like branch to anchor the length scale via the 
-Compton wavelength, use the proton-like branch to calibrate charge, and only then apply the Brown/LaViolette M/Q ratio 
-to get an active-mass scale. That matches the book’s use of the Turing wavelength as the particle Compton wavelength, 
-its treatment of Qy/ρy as the active-charge side, Sg as active gravitational mass, and the proton-like state as a 
-secondary bifurcation off a neutral branch.
+Compton wavelength, use the proton-like branch to calibrate charge, and only then apply the Brown/LaViolette 
+M/Q ratio to get an active-mass scale. That matches the book’s use of the Turing wavelength as the particle Compton 
+wavelength, its treatment of Qy/ρy as the active-charge side, Sg as active gravitational mass, and the proton-like 
+state as a secondary bifurcation off a neutral branch.
 
 The module gives you three main entry points:
 
@@ -221,21 +223,22 @@ A few useful things it measures automatically:
 - near-threshold penalty
 - SI calibration scales for length, charge, and active mass
 
-I kept it generic because I do not have your exact model_g_particle_1d_proton_batch_search_1b.py source file in this 
-thread, so this is a drop-in module rather than an exact in-place patch. Upload that file and I’ll wire the calls into 
-the exact spots for you.
+I kept it generic because I do not have your exact model_g_particle_1d_proton_batch_search_1b.py source file 
+in this thread, so this is a drop-in module rather than an exact in-place patch. Upload that file and I’ll 
+wire the calls into the exact spots for you.
 ---------
 
-Brendan: Okay, I will upload "model_g_particle_1d_proton_batch_search_1b.py" . "Upload that file and I’ll wire the calls into the exact spots for you." Yes, please do that. Thanks!
+Brendan: Okay, I will upload "model_g_particle_1d_proton_batch_search_1b.py" . "Upload that file and I’ll 
+wire the calls into the exact spots for you." Yes, please do that. Thanks!
 
 ChatGPT 5.4:
 
 I’ve got your batch-search script open now. I’m checking the scoring module against its existing data structures so 
 I can splice it in without breaking the current proton-target workflow.
 
-I’ve patched a new 1d version and I’m lint-checking it now. The main change is that it keeps your original Kelly proton 
-scoring, but adds a compatible SQK proxy-calibration layer for this specific shifted-equation solver rather than forcing 
-the older module’s chapter-12 parameter assumptions onto it.
+I’ve patched a new 1d version and I’m lint-checking it now. The main change is that it keeps your original Kelly 
+proton scoring, but adds a compatible SQK proxy-calibration layer for this specific shifted-equation solver rather 
+than forcing the older module’s chapter-12 parameter assumptions onto it.
 
 Thought for 6m 24s
 
@@ -338,7 +341,8 @@ script into something like:
 
 model_g_particle_1d_neutron_batch_search_1a.py
 
-So I was not referring to some official existing LaViolette file — just a neutral-branch version of your proton search code.
+So I was not referring to some official existing LaViolette file — just a neutral-branch version of your proton 
+search code.
 
 The cleanest next step would be for me to build that neutron-search script from your current proton-search one.
 -----------------------------
